@@ -44,3 +44,17 @@ def test_vad_detects_speech_and_emits_final_on_silence() -> None:
     assert final_ev is not None
     assert final_ev.is_final is True
     assert final_ev.duration_ms >= 200
+
+
+def test_vad_flush_if_active_for_loopback_idle() -> None:
+    vad = AdaptiveVAD(silence_ms=500, min_speech_ms=120)
+    t = np.linspace(0, 0.03, TARGET_FRAME_SAMPLES, endpoint=False)
+    speech = (0.15 * np.sin(2 * np.pi * 300 * t)).astype(np.float32)
+
+    for _ in range(6):
+        vad.process_frame(speech)
+
+    ev = vad.flush_if_active()
+    assert ev is not None
+    assert ev.is_final is True
+    assert vad.in_speech is False

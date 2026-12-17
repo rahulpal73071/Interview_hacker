@@ -61,6 +61,7 @@ export function useSessionSocket(sessionId: string | null) {
       ws.onclose = () => {
         if (pingTimer) window.clearInterval(pingTimer);
         if (!closed) {
+          useAppStore.setState({ backendHealthy: false });
           reconnectTimer = window.setTimeout(connect, 1200);
         }
       };

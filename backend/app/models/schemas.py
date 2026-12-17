@@ -35,8 +35,10 @@ class ResponseLength(str, Enum):
 
 class STTEngine(str, Enum):
     FASTER_WHISPER = "faster_whisper"
+    GEMINI_STT = "gemini_stt"
     OPENAI_WHISPER = "openai_whisper"
     GROQ_WHISPER = "groq_whisper"
+    WINDOWS_SAPI = "windows_sapi"
 
 
 class DocumentType(str, Enum):

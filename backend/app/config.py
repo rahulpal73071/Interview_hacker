@@ -127,9 +127,13 @@ class Settings(BaseSettings):
         default="llama3.2", alias="OPENAI_COMPAT_MODEL"
     )
 
-    stt_engine: Literal["faster_whisper", "openai_whisper", "groq_whisper"] = Field(
-        default="faster_whisper", alias="INTERVIEWPILOT_STT_ENGINE"
-    )
+    stt_engine: Literal[
+        "faster_whisper",
+        "gemini_stt",
+        "openai_whisper",
+        "groq_whisper",
+        "windows_sapi",
+    ] = Field(default="faster_whisper", alias="INTERVIEWPILOT_STT_ENGINE")
     whisper_model: str = Field(default="tiny.en", alias="INTERVIEWPILOT_WHISPER_MODEL")
     whisper_compute: str = Field(default="int8", alias="INTERVIEWPILOT_WHISPER_COMPUTE")
     whisper_cpu_threads: int = Field(

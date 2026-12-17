@@ -212,9 +212,11 @@ export const SessionSettings: React.FC = () => {
               onChange={(e) => setSttEngine(e.target.value as STTEngine)}
               className="mt-1 w-full rounded-lg border border-border bg-elevated px-3 py-2 text-sm text-slate-100"
             >
-              <option value="faster_whisper">Local faster-whisper (CPU int8)</option>
+              <option value="faster_whisper">Local faster-whisper (auto-fallback if VC++ missing)</option>
+              <option value="gemini_stt">Gemini Audio STT (Fast Cloud)</option>
               <option value="openai_whisper">OpenAI Whisper API</option>
               <option value="groq_whisper">Groq Whisper API</option>
+              <option value="windows_sapi">Windows Built-in Speech (Offline)</option>
             </select>
           </div>
           <div>

@@ -1,7 +1,12 @@
 export type AIProvider = "gemini" | "openai" | "openai_compatible";
 export type InterviewMode = "technical" | "hr" | "coding" | "system_design" | "general";
 export type ResponseLength = "concise" | "balanced" | "detailed";
-export type STTEngine = "faster_whisper" | "openai_whisper" | "groq_whisper";
+export type STTEngine =
+  | "faster_whisper"
+  | "gemini_stt"
+  | "openai_whisper"
+  | "groq_whisper"
+  | "windows_sapi";
 export type DocumentType = "resume" | "job_description" | "project" | "notes" | "prep";
 
 export interface AudioDeviceInfo {

@@ -48,6 +48,19 @@ class AdaptiveVAD:
         self.silence_counter = 0
         self.frames_since_partial = 0
 
+    def flush_if_active(self) -> VADSegmentEvent | None:
+        """Finalize active speech when WASAPI loopback stops delivering frames."""
+        if not self.in_speech:
+            return None
+        speech_len = len(self.active_frames) - self.silence_counter
+        if speech_len >= self.min_speech_frames:
+            audio = np.concatenate(self.active_frames).astype(np.float32)
+            dur_ms = int(len(audio) / self.sample_rate * 1000)
+            self.reset()
+            return VADSegmentEvent(audio_16k=audio, is_final=True, duration_ms=dur_ms)
+        self.reset()
+        return None
+
     def process_frame(self, frame_16k: np.ndarray) -> tuple[VADSegmentEvent | None, float]:
         """Process one 16kHz float32 frame; returns (event_if_ready, rms_level)."""
         if frame_16k.size == 0:
