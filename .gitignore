@@ -26,6 +26,6 @@ desktop/out/
 *.log
 
 # Local user data / uploads
-data/
-uploads/
-models/
+/data/
+/uploads/
+/models/
